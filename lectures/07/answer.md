@@ -277,7 +277,8 @@ Green の変更：simplechat/lambda/index.py の maxTokens を 512 から 16 に
   - 基準の作り方の違い：2-1 の基準（`stopReason` が `end_turn`）は「途中で切れる」不具合を検出できるが、2-1 の Nova Micro のような「内容の品質が下がる」変化は検出できない。2-2 で、基準に合った不具合は AI でも確実に見つけられた一方、基準にない問題は人も AI も見落とす。何を基準にするかは、人が先に決める必要がある。
 
 ## 片付け
-
-- 片付けの状況：直後に行う（予定の時期：　12/6　　）
-- `terraform destroy` の最後の行：
-- state 用のバケットの削除（`delete-state-bucket.sh` の最後の行。バケット名に含まれるアカウント ID は伏せます）：
+- 片付けの状況：済
+- `terraform destroy` の最後の行：Destroy complete! Resources: 37 destroyed.
+- state 用のバケットの削除（`delete-state-bucket.sh` の最後の行。バケット名に含まれるアカウント ID は伏せます）：バケット simplechat-tfstate-<ACCOUNT_ID>-us-east-1 を削除しました。
+- 発展1 で保存した Secrets Manager のシークレット（simplechat/gemini-api-key）も、`aws secretsmanager delete-secret --force-delete-without-recovery` で削除した。
+- AWS マネジメントコンソールで、S3・CloudFront・Lambda・API Gateway・Cognito・CloudWatch Logs にリソースが残っていないことを確かめた。
